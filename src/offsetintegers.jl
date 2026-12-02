@@ -82,7 +82,9 @@ for op in (:(==), :(>=), :(<=), :(<), :(>))
     end
 end
 
-Base.promote_rule(::Type{IT}, ::Type{<:OffsetInteger}) where {IT<:Integer} = IT
+Base.promote_rule(::Type{<:OffsetInteger}, ::Type{IT}) where {IT<:Integer} = IT
+Base.promote_rule(::Type{Bool}, ::Type{OffsetInteger{O,T}}) where {O,T} =
+    promote_type(T, typeof(O))
 
 function Base.promote_rule(::Type{OffsetInteger{O1,T1}},
                            ::Type{OffsetInteger{O2,T2}}) where {O1,O2,T1<:Integer,
