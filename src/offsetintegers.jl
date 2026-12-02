@@ -73,7 +73,7 @@ end
 # `==(::Integer, ::OffsetInteger)` invalidates compiled comparison code in
 # unrelated packages whenever GeometryBasics loads (~1.8k method instances,
 # measured via SnoopCompile in a Makie session).
-for op in (:(==), :(>=), :(<=), :(<), :(>))
+for op in (:(==), :(<))
     @eval begin
         function Base.$op(x::OffsetInteger{O}, y::OffsetInteger{O}) where {O}
             return $op(x.i, y.i)
