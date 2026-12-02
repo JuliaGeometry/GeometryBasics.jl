@@ -310,7 +310,7 @@ end
 
 
 
-@testset "Offsetintegers" begin
+@testset "OffsetIntegers" begin
     x = 1
     @test GeometryBasics.raw(x) isa Int
     @test GeometryBasics.value(x) == x
@@ -325,7 +325,7 @@ end
         @test Base.to_index(x1) == 2
         @test -(x1)    == OffsetInteger{0,Int}(-2)
         @test abs(x1)  == OffsetInteger{0,Int}(2)
-        for x in [OffsetInteger{0}(1), 1, 0x01]
+        for x in [OffsetInteger{0}(1), 1, 0x01, true]
             @test +(x, x1) == OffsetInteger{0,Int}(3)
             @test *(x, x1) == OffsetInteger{0,Int}(2)
             @test -(x, x1) == OffsetInteger{0,Int}(-1)
@@ -377,6 +377,9 @@ end
         @test c >= a
         @test a != c
     end
+
+    @test promote_type(Bool, OffsetInteger{0,Int16}) === Int
+    @test promote_type(OffsetInteger{0x1,Int16}, Bool) === Int16
 end
 
 @testset "Tests from GeometryTypes" begin
