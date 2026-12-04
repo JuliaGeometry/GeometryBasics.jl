@@ -361,6 +361,26 @@ end
         @test b >= a
     end
 
+    # `hash` must be consistent with `isequal`, which compares values (not the
+    # raw stored integer), across offsets and against plain integers (#288).
+    let
+        for (a, b) in ((ZeroIndex(123), OneIndex(123)),
+                       (OffsetInteger{3}(5), OffsetInteger{0}(5)),
+                       (OneIndex(123), 123),
+                       (ZeroIndex(123), 123),
+                       (GLIndex(7), 7),
+                       (OffsetInteger{3,Int8}(5), 0x05))
+            @test isequal(a, b)
+            @test hash(a) == hash(b)
+            @test hash(a, UInt(42)) == hash(b, UInt(42))
+        end
+        @test hash(ZeroIndex(1)) != hash(ZeroIndex(2))
+        @test length(Set{Any}((ZeroIndex(1), OneIndex(1), 1))) == 1
+        d = Dict(ZeroIndex(10) => :a)
+        @test d[OneIndex(10)] === :a
+        @test haskey(d, 10)
+    end
+
     # Comparing OffsetIntegers with *different* offsets goes through the
     # value-based fallback method `op(value(x), value(y))`.
     let

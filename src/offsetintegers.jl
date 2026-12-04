@@ -92,4 +92,6 @@ end
 
 Base.@pure pure_max(x1, x2) = x1 > x2 ? x1 : x2
 
-Base.hash(o::OffsetInteger{O}, h::UInt) where {O} = hash(o.i, hash(O, h))
+# `==`/`isequal` compare values (also across offsets and against plain
+# integers), so `hash` must use the value too, not the raw stored integer.
+Base.hash(o::OffsetInteger, h::UInt) = hash(value(o), h)
